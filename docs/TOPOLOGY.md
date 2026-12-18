@@ -8,7 +8,7 @@ python scripts/visualize_topology.py --teacher checkpoints/best_teacher.pth --lo
 
 两个学生必须共用种子，推荐固定11。教师为完整三流模型，使用权重内的配置恢复。工具不会根据图形更换种子。节点映射、预归一化和左右约定见 [DATA_FORMAT.md](DATA_FORMAT.md) 与 [CLINICAL_MAPPING.md](CLINICAL_MAPPING.md)。
 
-最后关节阶段的学生`joint.stage3`分别对应教师`joint_spatial.stage3`及`joint_temporal.stage3`，权重各0.5；教师第二个关节命名流在X1/X2/X2下实际输入骨向量。静态描述符取时间均值；动态描述符取相邻帧差绝对值的时间均值；沿通道归一化。固定rho=0、带宽1、epsilon=1e-8，以平方欧氏距离构造行归一化RBF亲和矩阵。教师分别构图后再平均，不能先平均不同通道空间的特征。
+最后关节阶段的学生`joint.stage3`分别对应教师`joint_spatial.stage3`及`joint_temporal.stage3`，权重各0.5。静态描述符取时间均值；动态描述符取相邻帧差绝对值的时间均值；沿通道归一化。固定rho=0、带宽1、epsilon=1e-8，以平方欧氏距离构造行归一化RBF亲和矩阵。教师分别构图后再平均，不能先平均不同通道空间的特征。
 
 输出原始23×23静态/动态矩阵、教师单分支矩阵、窗口与权重配置、22条实际骨架边权以及逐窗口差异。骨架图在22条真实连接上着色，权重为(Pij+Pji)/2，不额外对边重归一化。同病例的三个模型共享坐标、视角、颜色和线宽范围；首个有效窗口的第61帧作为底图。
 
